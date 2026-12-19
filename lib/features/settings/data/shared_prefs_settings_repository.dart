@@ -19,6 +19,7 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
   static const String _intervalKey = 'settings.notifications.interval';
   static const String _updatesKey = 'settings.notifyUpdates';
   static const String _wifiKey = 'settings.wifiOnlyImages';
+  static const String _dataSaverKey = 'settings.dataSaver';
   static const String _readerModeKey = 'settings.reader.mode';
   static const String _readerDirectionKey = 'settings.reader.direction';
   static const String _readerFitKey = 'settings.reader.fit';
@@ -60,6 +61,7 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
       ),
       notifyUpdates: _prefs.getBool(_updatesKey) ?? defaults.notifyUpdates,
       wifiOnlyImages: _prefs.getBool(_wifiKey) ?? defaults.wifiOnlyImages,
+      dataSaver: _prefs.getBool(_dataSaverKey) ?? defaults.dataSaver,
       downloadConcurrentChapters:
           _prefs.getInt(_downloadParallelKey) ??
           defaults.downloadConcurrentChapters,
@@ -117,6 +119,7 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
       _prefs.setInt(_intervalKey, settings.notificationIntervalMinutes),
       _prefs.setBool(_updatesKey, settings.notifyUpdates),
       _prefs.setBool(_wifiKey, settings.wifiOnlyImages),
+      _prefs.setBool(_dataSaverKey, settings.dataSaver),
       _prefs.setString(_readerModeKey, settings.readerMode.name),
       _prefs.setString(_readerDirectionKey, settings.readerDirection.name),
       _prefs.setString(_readerFitKey, settings.readerFit.name),

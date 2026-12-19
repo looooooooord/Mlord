@@ -1,5 +1,7 @@
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
+import 'package:in_app_review/in_app_review.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -130,6 +132,13 @@ class SettingsPage extends ConsumerWidget {
                       title: l10n.settingsSectionStorage,
                       children: <Widget>[
                         const CacheTile(),
+                        SettingsSwitchTile(
+                          icon: PhosphorIconsRegular.leaf,
+                          title: l10n.settingsDataSaver,
+                          subtitle: l10n.settingsDataSaverDescription,
+                          value: settings.dataSaver,
+                          onChanged: notifier.setDataSaver,
+                        ),
                         ...downloadSettingsTiles(context: context, ref: ref),
                       ],
                     ),
@@ -220,6 +229,31 @@ class _AboutSection extends StatelessWidget {
           icon: PhosphorIconsRegular.shieldCheck,
           title: l10n.aboutPrivacy,
           onTap: () => context.push(AppRoutes.privacy),
+        ),
+        SettingsTile(
+          icon: PhosphorIconsRegular.star,
+          title: l10n.aboutRate,
+          onTap: () async {
+            final InAppReview review = InAppReview.instance;
+            if (await review.isAvailable()) {
+              await review.requestReview();
+            } else {
+              await review.openStoreListing();
+            }
+          },
+        ),
+        SettingsTile(
+          icon: PhosphorIconsRegular.envelope,
+          title: l10n.aboutContact,
+          onTap: () async {
+            final Uri uri = Uri(
+              scheme: 'mailto',
+              path: 'support@mlord.app',
+            );
+            if (await canLaunchUrl(uri)) {
+              await launchUrl(uri);
+            }
+          },
         ),
       ],
       footer: version.isEmpty

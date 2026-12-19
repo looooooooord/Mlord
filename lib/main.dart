@@ -1,13 +1,17 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 
 import 'app.dart';
+import 'core/l10n/l10n.dart';
 import 'core/diagnostics/app_diagnostics.dart';
 import 'core/storage/preferences_provider.dart';
 import 'features/account/application/account_providers.dart';
@@ -18,6 +22,12 @@ import 'features/settings/data/shared_prefs_user_stats_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Render a friendly error card instead of the red screen in release builds.
+  ErrorWidget.builder = (FlutterErrorDetails details) {
+    return const _AppErrorWidget();
+  };
+
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final ImageCache imageCache = PaintingBinding.instance.imageCache;
   imageCache.maximumSize = 100;
@@ -28,6 +38,14 @@ Future<void> main() async {
   try {
     await Firebase.initializeApp();
     firebaseReady = true;
+    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+      !kDebugMode,
+    );
+    FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+    PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
   } on Object catch (error) {
     AppDiagnostics.add(
       DiagnosticCategory.app,
@@ -75,6 +93,22 @@ Future<void> _startBackgroundServices(SharedPreferences prefs) async {
     AppDiagnostics.add(
       DiagnosticCategory.app,
       'workmanager_init_failed: ${error.runtimeType}',
+    );
+  }
+}
+
+
+/// Shown by [ErrorWidget.builder] when a widget fails to build.
+class _AppErrorWidget extends StatelessWidget {
+  const _AppErrorWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: Padding(
+        padding: EdgeInsets.all(24),
+        child: Text(context.l10n.errorWidgetMessage),
+      ),
     );
   }
 }

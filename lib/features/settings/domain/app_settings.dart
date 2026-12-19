@@ -39,6 +39,7 @@ class AppSettings {
     this.notificationIntervalMinutes = 20,
     this.notifyUpdates = true,
     this.wifiOnlyImages = false,
+    this.dataSaver = false,
     this.downloadConcurrentChapters = 1,
     this.downloadNotifications = true,
     this.cacheLimitMb = 500,
@@ -66,6 +67,7 @@ class AppSettings {
   final int notificationIntervalMinutes;
   final bool notifyUpdates;
   final bool wifiOnlyImages;
+  final bool dataSaver;
   final int downloadConcurrentChapters;
   final bool downloadNotifications;
 
@@ -109,6 +111,7 @@ class AppSettings {
     int? notificationIntervalMinutes,
     bool? notifyUpdates,
     bool? wifiOnlyImages,
+    bool? dataSaver,
     int? downloadConcurrentChapters,
     bool? downloadNotifications,
     int? cacheLimitMb,
@@ -135,6 +138,7 @@ class AppSettings {
           notificationIntervalMinutes ?? this.notificationIntervalMinutes,
       notifyUpdates: notifyUpdates ?? this.notifyUpdates,
       wifiOnlyImages: wifiOnlyImages ?? this.wifiOnlyImages,
+      dataSaver: dataSaver ?? this.dataSaver,
       downloadConcurrentChapters:
           downloadConcurrentChapters ?? this.downloadConcurrentChapters,
       downloadNotifications:

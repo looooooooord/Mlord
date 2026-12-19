@@ -269,7 +269,6 @@ class _AccentDot extends StatelessWidget {
         .fadeIn(duration: 380.ms, curve: Curves.easeOut)
         .slideY(begin: 0.035, duration: 380.ms, curve: Curves.easeOutCubic);
   }
-}
 
 class _AboutSection extends StatelessWidget {
   const _AboutSection({required this.version});

@@ -9,7 +9,6 @@ import '../../features/library/presentation/widgets/library_badge.dart';
 import '../constants/app_sizes.dart';
 import '../storage/app_image_cache.dart';
 import '../storage/source_image_provider.dart';
-import 'app_shimmer.dart';
 import 'image_placeholder.dart';
 
 /// Cover image with a shimmer placeholder, fade-in and a quiet error state.

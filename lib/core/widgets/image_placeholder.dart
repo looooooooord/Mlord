@@ -4,7 +4,6 @@ import 'package:fast_thumbhash/fast_thumbhash.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../storage/image_hash_cache.dart';
-import '../storage/preferences_provider.dart';
 import 'app_shimmer.dart';
 
 /// Shows a ThumbHash blur (if cached) or a shimmer, and triggers background
@@ -18,6 +17,12 @@ class ImagePlaceholder extends StatefulWidget {
 
   final String url;
   final double borderRadius;
+
+  static ImageHashCache? cache;
+
+  static void attachCache(ImageHashCache c) {
+    cache = c;
+  }
 
   @override
   State<ImagePlaceholder> createState() => _ImagePlaceholderState();
@@ -57,7 +62,7 @@ class _ImagePlaceholderState extends State<ImagePlaceholder> {
     if (!widget.url.startsWith('http')) return;
     // Attempt to read from the global cache if initialized.
     // Generation is triggered lazily.
-    final Uint8List? cached = _globalCache?.get(widget.url);
+    final Uint8List? cached = ImagePlaceholder.cache?.get(widget.url);
     if (cached != null) {
       if (mounted) setState(() => _hash = cached);
       return;
@@ -65,15 +70,9 @@ class _ImagePlaceholderState extends State<ImagePlaceholder> {
     // Schedule generation (concurrency-limited).
     final Uint8List? generated = await generateThumbHashForUrl(widget.url);
     if (generated != null) {
-      await _globalCache?.set(widget.url, generated);
+      await ImagePlaceholder.cache?.set(widget.url, generated);
       if (mounted) setState(() => _hash = generated);
     }
-  }
-
-  static ImageHashCache? _globalCache;
-
-  static void attachCache(ImageHashCache cache) {
-    _globalCache = cache;
   }
 
   @override

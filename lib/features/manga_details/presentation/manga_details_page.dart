@@ -915,6 +915,7 @@ class _MangaDetailsPageState extends ConsumerState<MangaDetailsPage> {
           ),
         ),
       ],
+      ),
     );
   }
 }

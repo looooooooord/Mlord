@@ -274,7 +274,6 @@ class _ReaderPagesViewState extends ConsumerState<ReaderPagesView> {
               ),
             ),
         ],
-      ),
     );
     final Widget listened = NotificationListener<ScrollNotification>(
       onNotification: (ScrollNotification notification) {

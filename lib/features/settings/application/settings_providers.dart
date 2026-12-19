@@ -51,6 +51,15 @@ class SettingsNotifier extends Notifier<AppSettings> {
   void setDataSaver(bool enabled) =>
       _save(state.copyWith(dataSaver: enabled));
 
+  void setAccentColor(AccentChoice choice) =>
+      _save(state.copyWith(accentColor: choice));
+
+  void setColorsFromCover(bool enabled) =>
+      _save(state.copyWith(colorsFromCover: enabled));
+
+  void setReaderScrollbar(bool enabled) =>
+      _save(state.copyWith(readerScrollbar: enabled));
+
   void setDownloadConcurrentChapters(int value) =>
       _save(state.copyWith(downloadConcurrentChapters: value.clamp(1, 2)));
 

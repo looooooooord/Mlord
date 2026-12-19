@@ -17,6 +17,7 @@ Map<String, dynamic> settingsToSyncPayload(AppSettings settings) {
     'readerAutoHide': settings.readerAutoHide,
     'readerHideDelay': settings.readerHideDelay.name,
     'readerVolumeKeys': settings.readerVolumeKeys,
+    'accentColor': settings.accentColor.name,
   };
 }
 
@@ -32,7 +33,8 @@ bool syncedSettingsChanged(AppSettings a, AppSettings b) {
       a.readerShowDivider != b.readerShowDivider ||
       a.readerAutoHide != b.readerAutoHide ||
       a.readerHideDelay != b.readerHideDelay ||
-      a.readerVolumeKeys != b.readerVolumeKeys;
+      a.readerVolumeKeys != b.readerVolumeKeys ||
+      a.accentColor != b.accentColor;
 }
 
 T _enumOf<T extends Enum>(List<T> values, Object? raw, T fallback) {
@@ -90,6 +92,11 @@ AppSettings applySyncedSettings(AppSettings current, Map<String, dynamic> data) 
     ),
     readerVolumeKeys:
         rawVolume is bool ? rawVolume : current.readerVolumeKeys,
+    accentColor: _enumOf(
+      AccentChoice.values,
+      data['accentColor'],
+      current.accentColor,
+    ),
   );
 }
 
@@ -109,5 +116,6 @@ AppSettings resetSyncedSettings(AppSettings current) {
     readerAutoHide: defaults.readerAutoHide,
     readerHideDelay: defaults.readerHideDelay,
     readerVolumeKeys: defaults.readerVolumeKeys,
+    accentColor: defaults.accentColor,
   );
 }

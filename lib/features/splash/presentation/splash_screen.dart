@@ -21,14 +21,39 @@ class SplashScreen extends ConsumerStatefulWidget {
   ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends ConsumerState<SplashScreen> {
-  static const Duration _splashDuration = Duration(milliseconds: 2200);
+class _SplashScreenState extends ConsumerState<SplashScreen>
+    with TickerProviderStateMixin {
+  static const Duration _splashDuration = Duration(milliseconds: 1200);
   static const String _welcomeShownKey = 'welcome.shown';
   Timer? _timer;
+  late final AnimationController _logo = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
+  late final Animation<double> _logoFade = CurvedAnimation(
+    parent: _logo,
+    curve: Curves.easeOut,
+  );
+  late final Animation<double> _logoScale = Tween<double>(
+    begin: 0.92,
+    end: 1,
+  ).animate(CurvedAnimation(parent: _logo, curve: Curves.easeOutCubic));
+  late final AnimationController _name = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 500),
+  );
+  late final Animation<double> _nameFade = CurvedAnimation(
+    parent: _name,
+    curve: Curves.easeOut,
+  );
 
   @override
   void initState() {
     super.initState();
+    _logo.forward();
+    Future<void>.delayed(const Duration(milliseconds: 300), () {
+      if (mounted) _name.forward();
+    });
     _timer = Timer(_splashDuration, () {
       unawaited(_goHome());
     });
@@ -37,6 +62,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _logo.dispose();
+    _name.dispose();
     super.dispose();
   }
 
@@ -98,15 +125,40 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final bool reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     final double logoWidth =
         MediaQuery.sizeOf(context).width * AppSizes.splashLogoWidthFactor;
+    final Widget logo = Image.asset(
+      AppAssets.splashLogo,
+      width: logoWidth,
+      filterQuality: FilterQuality.high,
+    );
 
     return Scaffold(
       body: Center(
-        child: Image.asset(
-          AppAssets.splashLogo,
-          width: logoWidth,
-          filterQuality: FilterQuality.high,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            reduce
+                ? logo
+                : FadeTransition(
+                    opacity: _logoFade,
+                    child: ScaleTransition(scale: _logoScale, child: logo),
+                  ),
+            const SizedBox(height: AppSizes.lg),
+            reduce
+                ? Text(
+                    'Mlord',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  )
+                : FadeTransition(
+                    opacity: _nameFade,
+                    child: Text(
+                      'Mlord',
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                  ),
+          ],
         ),
       ),
     );

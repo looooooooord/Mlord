@@ -1143,5 +1143,10 @@
   },
   "profileSignOutAnyway": "الخروج على أي حال",
   "networkOffline": "لا يوجد اتصال بالإنترنت",
-  "networkBack": "عاد الاتصال"
+  "networkBack": "عاد الاتصال",
+  "settingsAccentColor": "لون التمييز",
+  "settingsAccentSystem": "ألوان النظام",
+  "settingsColorsFromCover": "ألوان من الغلاف",
+  "settingsColorsFromCoverDescription": "استخدم لون الغلاف كلون تمييز في شاشة التفاصيل",
+  "readerScrollbar": "مؤشر التمرير"
 }

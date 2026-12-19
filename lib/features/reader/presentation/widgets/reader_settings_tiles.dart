@@ -135,5 +135,11 @@ List<Widget> readerSettingsTiles({
         ),
       ),
     ),
+    SettingsSwitchTile(
+      icon: PhosphorIconsRegular.scroll,
+      title: l10n.readerScrollbar,
+      value: settings.readerScrollbar,
+      onChanged: notifier.setReaderScrollbar,
+    ),
   ];
 }

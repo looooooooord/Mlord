@@ -104,9 +104,9 @@ class _AppErrorWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
-        padding: EdgeInsets.all(24),
+        padding: const EdgeInsets.all(24),
         child: Text(context.l10n.errorWidgetMessage),
       ),
     );

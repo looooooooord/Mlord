@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../library/application/reading_providers.dart';
+import '../../settings/application/settings_providers.dart';
 import '../../downloads/data/offline_reader_repository.dart';
 import '../../downloads/application/downloads_providers.dart';
 import '../../sources/application/sources_providers.dart';
@@ -207,9 +208,11 @@ class ReaderController extends Notifier<ReaderState> {
     final double ratio = progress > 0
         ? progress
         : (pageCount > 0 ? page / pageCount : 0);
+    final bool dataSaver = ref.read(settingsProvider).dataSaver;
+    final double endThreshold = dataSaver ? 0.8 : 0.5;
     final bool nearEnd =
         initial ||
-        ratio >= 0.5 ||
+        ratio >= endThreshold ||
         (pageCount > 0 && pageCount - page - 1 <= 5);
     final bool nearStart = initial || ratio <= 0.5 || page <= 5;
 

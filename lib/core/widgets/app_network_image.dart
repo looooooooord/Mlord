@@ -2,17 +2,20 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_avif/flutter_avif.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../features/library/presentation/widgets/library_badge.dart';
+import '../../features/settings/application/settings_providers.dart';
+import '../../features/settings/domain/app_settings.dart';
 import '../constants/app_sizes.dart';
 import '../storage/app_image_cache.dart';
 import '../storage/source_image_provider.dart';
 import 'image_placeholder.dart';
 
 /// Cover image with a shimmer placeholder, fade-in and a quiet error state.
-class AppNetworkImage extends StatelessWidget {
+class AppNetworkImage extends ConsumerWidget {
   const AppNetworkImage({
     required this.url,
     this.borderRadius = AppSizes.radiusMd,
@@ -33,12 +36,16 @@ class AppNetworkImage extends StatelessWidget {
   final String? workKey;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bool dataSaver = ref.watch(settingsProvider).dataSaver;
+    final int? effectiveMemCacheWidth = memCacheWidth == null
+        ? (dataSaver ? 240 : null)
+        : (dataSaver ? (memCacheWidth! * 3 ~/ 5).clamp(120, memCacheWidth!) : memCacheWidth);
     final Widget image = url.startsWith('/')
         ? Image.file(
             File(url),
             fit: BoxFit.cover,
-            cacheWidth: memCacheWidth,
+            cacheWidth: effectiveMemCacheWidth,
             errorBuilder: (
               BuildContext context,
               Object error,
@@ -73,7 +80,7 @@ class AppNetworkImage extends StatelessWidget {
             cacheKey: AppImageCache.keyFor(url),
             cacheManager: AppImageCache.manager,
             fit: BoxFit.cover,
-            memCacheWidth: memCacheWidth,
+            memCacheWidth: effectiveMemCacheWidth,
             fadeInDuration: const Duration(milliseconds: 250),
             placeholder: (BuildContext context, String url) =>
                 ImagePlaceholder(url: url, borderRadius: borderRadius),

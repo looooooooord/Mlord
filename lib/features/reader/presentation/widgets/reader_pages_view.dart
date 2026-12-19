@@ -59,8 +59,12 @@ class ReaderPagesView extends ConsumerStatefulWidget {
 }
 
 class _ReaderPagesViewState extends ConsumerState<ReaderPagesView> {
-  static const int _windowRadius = 6;
   String _focusSignature = '';
+
+  int get _windowRadius {
+    final bool dataSaver = ref.read(settingsProvider).dataSaver;
+    return dataSaver ? 2 : 6;
+  }
 
   @override
   void didChangeDependencies() {

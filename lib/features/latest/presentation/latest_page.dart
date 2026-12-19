@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +12,7 @@ import '../../../core/motion/app_motion.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/motion/staggered_entrance.dart';
+import '../../../core/widgets/app_skeleton.dart';
 import '../../../core/widgets/app_state_view.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../sources/application/source_health_providers.dart';

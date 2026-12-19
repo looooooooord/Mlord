@@ -8,7 +8,6 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../features/library/presentation/widgets/library_badge.dart';
 import '../../features/settings/application/settings_providers.dart';
-import '../../features/settings/domain/app_settings.dart';
 import '../constants/app_sizes.dart';
 import '../storage/app_image_cache.dart';
 import '../storage/source_image_provider.dart';

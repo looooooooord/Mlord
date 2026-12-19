@@ -632,18 +632,18 @@ class _MangaDetailsPageState extends ConsumerState<MangaDetailsPage> {
         }),
       );
     }
-    final ThemeData _baseTheme = Theme.of(context);
-    final ThemeData _detailsTheme =
+    final ThemeData baseTheme = Theme.of(context);
+    final ThemeData detailsTheme =
         (_coverColor != null && useCoverColor)
-            ? _baseTheme.copyWith(
+            ? baseTheme.copyWith(
                 colorScheme: ColorScheme.fromSeed(
                   seedColor: _coverColor!,
-                  brightness: _baseTheme.brightness,
+                  brightness: baseTheme.brightness,
                 ),
               )
-            : _baseTheme;
+            : baseTheme;
     return AnimatedTheme(
-      data: _detailsTheme,
+      data: detailsTheme,
       duration: const Duration(milliseconds: 320),
       child: Stack(
       children: <Widget>[
@@ -915,7 +915,6 @@ class _MangaDetailsPageState extends ConsumerState<MangaDetailsPage> {
           ),
         ),
       ],
-    );
     );
   }
 }

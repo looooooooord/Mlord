@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Unified motion system for Mlord. Durations and curves are read from here
 /// instead of being written inline, so every animation shares one rhythm.

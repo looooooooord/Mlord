@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:fast_thumbhash/fast_thumbhash.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ImageHashCache {
@@ -87,7 +87,7 @@ Future<Uint8List?> generateThumbHashForUrl(String url) async {
           (image.width > image.height ? image.width : image.height);
       final int w = (image.width * scale).round().clamp(1, maxSize);
       final int h = (image.height * scale).round().clamp(1, maxSize);
-      final ui.ByteData? data = await image.toByteData(
+      final ByteData? data = await image.toByteData(
         format: ui.ImageByteFormat.rawRgba,
       );
       if (data == null) return null;

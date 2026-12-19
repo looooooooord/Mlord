@@ -1,6 +1,4 @@
-import 'dart:convert';
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:palette_generator_plus/palette_generator_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

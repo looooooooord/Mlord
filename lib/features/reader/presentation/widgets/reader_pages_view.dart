@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../application/reader_aspect_cache.dart';
 import '../../application/reader_prefetch.dart';
+import '../../../settings/application/settings_providers.dart';
 import '../../domain/reader_page.dart';
 import '../../domain/reader_session.dart';
 import '../reader_metrics.dart';
@@ -291,7 +292,6 @@ class _ReaderPagesViewState extends ConsumerState<ReaderPagesView> {
       radius: const Radius.circular(2),
       interactive: true,
       thumbVisibility: false,
-      fadeDuration: const Duration(milliseconds: 300),
       child: listened,
     );
   }

@@ -217,6 +217,7 @@ class SettingsPage extends ConsumerWidget {
     if (info == null) return '';
     return '${info.version} (${info.buildNumber})';
   }
+}
 
 class _AccentDot extends StatelessWidget {
   const _AccentDot({

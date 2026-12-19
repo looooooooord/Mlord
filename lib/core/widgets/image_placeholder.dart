@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
 import 'package:fast_thumbhash/fast_thumbhash.dart';
-import 'package:flutter/material.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../storage/image_hash_cache.dart';
@@ -45,12 +44,7 @@ class _ImagePlaceholderState extends State<ImagePlaceholder> {
   }
 
   void _load() {
-    // Sync read from cache.
-    try {
-      final dynamic prefs = null;
-      _hash = null;
-    } catch (_) {}
-    // We cannot access prefs without context; schedule async load.
+    _hash = null;
     WidgetsBinding.instance.addPostFrameCallback((_) => _loadAsync());
   }
 

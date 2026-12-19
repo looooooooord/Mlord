@@ -105,21 +105,6 @@ class AppNetworkImage extends StatelessWidget {
   }
 }
 
-class _Placeholder extends StatelessWidget {
-  const _Placeholder();
-
-  @override
-  Widget build(BuildContext context) {
-    final ColorScheme scheme = Theme.of(context).colorScheme;
-    return AppShimmer(
-      child: ColoredBox(
-        color: scheme.onSurface.withValues(alpha: 0.07),
-        child: const SizedBox.expand(),
-      ),
-    );
-  }
-}
-
 class _ImageError extends StatelessWidget {
   const _ImageError();
 

@@ -25,9 +25,8 @@ void main() {
     });
     test('each preset has non-transparent color', () {
       for (final AccentChoice c in AccentChoice.values) {
-        expect(c.color.alpha, greaterThan(0));
+        expect(c.color.a, greaterThan(0.0));
       }
     });
   });
 }
-```<|end|><|start|>write_file to=assistant<|channel|>analysis<|message|>{"file":"test/phase2_logic_test.dart","message":"Created file successfully."}

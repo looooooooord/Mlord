@@ -12,6 +12,7 @@ import '../../../core/domain/manga.dart';
 import '../../../core/domain/manga_filter.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/motion/staggered_entrance.dart';
 import '../../../core/widgets/app_skeleton.dart';
 import '../../../core/widgets/app_state_view.dart';
 import 'widgets/manga_result_tile.dart';
@@ -302,11 +303,14 @@ class _ExplorePageState extends ConsumerState<ExplorePage> {
           ),
           itemBuilder: (BuildContext context, int index) {
             final Manga manga = state.items[index];
-            return MangaResultTile(
-              key: ValueKey<String>(manga.id),
-              manga: manga,
-              onTap: () => context.push(
-                AppRoutes.mangaDetail(manga.id, source: manga.sourceId),
+            return StaggeredEntrance(
+              index: index,
+              child: MangaResultTile(
+                key: ValueKey<String>(manga.id),
+                manga: manga,
+                onTap: () => context.push(
+                  AppRoutes.mangaDetail(manga.id, source: manga.sourceId),
+                ),
               ),
             );
           },

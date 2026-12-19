@@ -6,6 +6,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../../core/l10n/l10n.dart';
 
 import '../../../core/router/app_routes.dart';
+import '../../../core/motion/app_motion.dart';
 import '../../../core/responsive/breakpoints.dart';
 import '../../latest/application/latest_providers.dart';
 import 'widgets/floating_bottom_nav_bar.dart';
@@ -23,7 +24,7 @@ class _HomeShellState extends ConsumerState<HomeShell>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 260),
+    duration: AppMotionDuration.normal,
     value: 1,
   );
 

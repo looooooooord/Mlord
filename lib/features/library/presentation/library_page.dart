@@ -6,6 +6,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../../core/l10n/l10n.dart';
 
 import '../../../core/constants/app_sizes.dart';
+import '../../../core/motion/app_motion.dart';
 import '../../../core/domain/manga.dart';
 import '../../../core/domain/source_ref.dart';
 import '../../../core/router/app_routes.dart';
@@ -72,7 +73,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     });
     _pageController.animateToPage(
       index,
-      duration: const Duration(milliseconds: 280),
+      duration: AppMotionDuration.page,
       curve: Curves.easeOutCubic,
     );
   }
@@ -272,7 +273,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                     child: SizedBox(
                       height: 52,
                       child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 260),
+                        duration: AppMotionDuration.normal,
                         switchInCurve: Curves.easeOutCubic,
                         switchOutCurve: Curves.easeIn,
                         child: savedSelecting

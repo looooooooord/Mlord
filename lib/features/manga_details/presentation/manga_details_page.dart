@@ -9,6 +9,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../../core/l10n/l10n.dart';
 
 import '../../../core/constants/app_sizes.dart';
+import '../../../core/motion/app_motion.dart';
 import '../../../core/domain/source_ref.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_text_styles.dart';
@@ -644,7 +645,7 @@ class _MangaDetailsPageState extends ConsumerState<MangaDetailsPage> {
             : baseTheme;
     return AnimatedTheme(
       data: detailsTheme,
-      duration: const Duration(milliseconds: 320),
+      duration: AppMotionDuration.theme,
       child: Stack(
       children: <Widget>[
         CustomScrollView(
@@ -717,7 +718,7 @@ class _MangaDetailsPageState extends ConsumerState<MangaDetailsPage> {
                     )
                   : AnimatedOpacity(
                       opacity: _collapsed ? 1 : 0,
-                      duration: const Duration(milliseconds: 180),
+                      duration: AppMotionDuration.fast,
                       child: Text(
                         details.title,
                         maxLines: 1,

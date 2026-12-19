@@ -9,9 +9,10 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../../core/l10n/l10n.dart';
 
 import '../../../core/constants/app_sizes.dart';
+import '../../../core/motion/app_motion.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../../core/widgets/app_skeleton.dart';
+import '../../../core/motion/staggered_entrance.dart';
 import '../../../core/widgets/app_state_view.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../sources/application/source_health_providers.dart';
@@ -50,7 +51,7 @@ class _LatestPageState extends ConsumerState<LatestPage> {
       if (_scroll.hasClients) {
         await _scroll.animateTo(
           0,
-          duration: const Duration(milliseconds: 280),
+          duration: AppMotionDuration.page,
           curve: Curves.easeOutCubic,
         );
       }
@@ -230,27 +231,21 @@ class _LatestContent extends ConsumerWidget {
                 final Manga manga = items[index];
                 return RepaintBoundary(
                   key: ValueKey<String>('${manga.id}#${manga.latestChapter}'),
-                  child:
-                      LatestChapterCard(
+                  child: StaggeredEntrance(
+                    index: index,
+                    child: LatestChapterCard(
+                      manga: manga,
+                      onTap: () =>
+                          context.push(AppRoutes.mangaDetail(manga.id)),
+                      onLongPress: (Rect anchor) =>
+                          showLatestMangaActions(
+                            context: context,
+                            ref: ref,
                             manga: manga,
-                            onTap: () =>
-                                context.push(AppRoutes.mangaDetail(manga.id)),
-                            onLongPress: (Rect anchor) =>
-                                showLatestMangaActions(
-                                  context: context,
-                                  ref: ref,
-                                  manga: manga,
-                                  anchor: anchor,
-                                ),
-                          )
-                          .animate(delay: (index.clamp(0, 8) * 55).ms)
-                          .fadeIn(duration: 320.ms, curve: Curves.easeOut)
-                          .slideY(
-                            begin: 0.08,
-                            end: 0,
-                            duration: 320.ms,
-                            curve: Curves.easeOutCubic,
+                            anchor: anchor,
                           ),
+                    ),
+                  ),
                 );
               },
             ),

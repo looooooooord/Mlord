@@ -10,6 +10,7 @@ import '../constants/app_sizes.dart';
 import '../storage/app_image_cache.dart';
 import '../storage/source_image_provider.dart';
 import 'app_shimmer.dart';
+import 'image_placeholder.dart';
 
 /// Cover image with a shimmer placeholder, fade-in and a quiet error state.
 class AppNetworkImage extends StatelessWidget {
@@ -56,7 +57,9 @@ class AppNetworkImage extends StatelessWidget {
                   int? frame,
                   bool synchronous,
                 ) {
-                  if (frame == null && !synchronous) return const _Placeholder();
+                  if (frame == null && !synchronous) {
+                    return ImagePlaceholder(url: url, borderRadius: borderRadius);
+                  }
                   return child;
                 },
             errorBuilder:
@@ -74,7 +77,7 @@ class AppNetworkImage extends StatelessWidget {
             memCacheWidth: memCacheWidth,
             fadeInDuration: const Duration(milliseconds: 250),
             placeholder: (BuildContext context, String url) =>
-                const _Placeholder(),
+                ImagePlaceholder(url: url, borderRadius: borderRadius),
             errorWidget: (BuildContext context, String url, Object error) =>
                 const _ImageError(),
           );

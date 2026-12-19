@@ -249,14 +249,9 @@ class _ReaderPagesViewState extends ConsumerState<ReaderPagesView> {
               chapter.number == lastNumber && chapter.isLoaded,
         );
 
-    return NotificationListener<ScrollNotification>(
-      onNotification: (ScrollNotification notification) {
-        if (notification is ScrollUpdateNotification) {
-          _reportPosition(notification.metrics, aspects);
-        }
-        return false;
-      },
-      child: CustomScrollView(
+    final bool showScrollbar =
+        ref.watch(settingsProvider).readerScrollbar;
+    final Widget scrollView = CustomScrollView(
         controller: widget.scrollController,
         center: widget.centerKey,
         scrollCacheExtent: const ScrollCacheExtent.viewport(1.5),
@@ -279,6 +274,25 @@ class _ReaderPagesViewState extends ConsumerState<ReaderPagesView> {
             ),
         ],
       ),
+    );
+    final Widget listened = NotificationListener<ScrollNotification>(
+      onNotification: (ScrollNotification notification) {
+        if (notification is ScrollUpdateNotification) {
+          _reportPosition(notification.metrics, aspects);
+        }
+        return false;
+      },
+      child: scrollView,
+    );
+    if (!showScrollbar) return listened;
+    return Scrollbar(
+      controller: widget.scrollController,
+      thickness: 3,
+      radius: const Radius.circular(2),
+      interactive: true,
+      thumbVisibility: false,
+      fadeDuration: const Duration(milliseconds: 300),
+      child: listened,
     );
   }
 }

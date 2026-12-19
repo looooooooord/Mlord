@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,6 +13,9 @@ import 'core/router/app_router.dart';
 import 'core/router/app_routes.dart';
 import 'core/services/connectivity_service.dart';
 import 'core/widgets/overlay_activity_dismisser.dart';
+import 'core/widgets/image_placeholder.dart';
+import 'core/storage/image_hash_cache.dart';
+import 'core/storage/preferences_provider.dart';
 import 'core/theme/app_scroll_behavior.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/app_toast.dart';
@@ -54,6 +58,9 @@ class _MlordAppState extends ConsumerState<MlordApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    ImagePlaceholder.attachCache(
+      ImageHashCache.instance(ref.read(sharedPreferencesProvider)),
+    );
     _displayLocale = ref.read(settingsProvider).languageCode;
     // Defer the light cleanup until after the first frame, never during splash.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -223,12 +230,20 @@ class _MlordAppState extends ConsumerState<MlordApp>
         ? Duration.zero
         : const Duration(milliseconds: 320);
 
-    return MaterialApp.router(
-      onGenerateTitle: (BuildContext context) => context.l10n.appName,
-      debugShowCheckedModeBanner: false,
-      routerConfig: router,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark(amoled: settings.amoled),
+    return DynamicColorBuilder(
+      builder: (ColorScheme? lightDynamic, ColorScheme? darkDynamic) {
+        final Color? lightAccent = settings.accentColor == AccentChoice.system
+            ? lightDynamic?.primary
+            : settings.accentColor.color;
+        final Color? darkAccent = settings.accentColor == AccentChoice.system
+            ? darkDynamic?.primary
+            : settings.accentColor.color;
+        return MaterialApp.router(
+          onGenerateTitle: (BuildContext context) => context.l10n.appName,
+          debugShowCheckedModeBanner: false,
+          routerConfig: router,
+          theme: AppTheme.light(accent: lightAccent),
+          darkTheme: AppTheme.dark(amoled: settings.amoled, accent: darkAccent),
       themeMode: switch (settings.theme) {
         AppThemeChoice.dark => ThemeMode.dark,
         AppThemeChoice.light => ThemeMode.light,
@@ -284,6 +299,8 @@ class _MlordAppState extends ConsumerState<MlordApp>
             ),
           ),
         );
+      },
+    );
       },
     );
   }

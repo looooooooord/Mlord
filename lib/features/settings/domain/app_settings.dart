@@ -1,6 +1,36 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/theme/app_colors.dart';
+
 enum AppThemeChoice { dark, light, system }
 
 enum AppFontSize { small, medium, large, xLarge }
+
+/// Accent color choice: system dynamic color or one of the preset brand colors.
+enum AccentChoice {
+  system,
+  brand,
+  rose,
+  violet,
+  indigo,
+  blue,
+  teal,
+  green,
+  orange;
+
+  /// Preset color for non-system choices.
+  Color get color => switch (this) {
+    AccentChoice.system => AppColors.brand,
+    AccentChoice.brand => AppColors.brand,
+    AccentChoice.rose => Color(0xFFE91E63),
+    AccentChoice.violet => Color(0xFF8B5CF6),
+    AccentChoice.indigo => Color(0xFF4F46E5),
+    AccentChoice.blue => Color(0xFF2563EB),
+    AccentChoice.teal => Color(0xFF0D9488),
+    AccentChoice.green => Color(0xFF16A34A),
+    AccentChoice.orange => Color(0xFFF97316),
+  };
+}
 
 /// How the reader lays out the pages of a chapter.
 enum ReaderMode { continuous, paged }
@@ -40,6 +70,9 @@ class AppSettings {
     this.notifyUpdates = true,
     this.wifiOnlyImages = false,
     this.dataSaver = false,
+    this.accentColor = AccentChoice.brand,
+    this.colorsFromCover = true,
+    this.readerScrollbar = true,
     this.downloadConcurrentChapters = 1,
     this.downloadNotifications = true,
     this.cacheLimitMb = 500,
@@ -68,6 +101,9 @@ class AppSettings {
   final bool notifyUpdates;
   final bool wifiOnlyImages;
   final bool dataSaver;
+  final AccentChoice accentColor;
+  final bool colorsFromCover;
+  final bool readerScrollbar;
   final int downloadConcurrentChapters;
   final bool downloadNotifications;
 
@@ -112,6 +148,9 @@ class AppSettings {
     bool? notifyUpdates,
     bool? wifiOnlyImages,
     bool? dataSaver,
+    AccentChoice? accentColor,
+    bool? colorsFromCover,
+    bool? readerScrollbar,
     int? downloadConcurrentChapters,
     bool? downloadNotifications,
     int? cacheLimitMb,
@@ -139,6 +178,9 @@ class AppSettings {
       notifyUpdates: notifyUpdates ?? this.notifyUpdates,
       wifiOnlyImages: wifiOnlyImages ?? this.wifiOnlyImages,
       dataSaver: dataSaver ?? this.dataSaver,
+      accentColor: accentColor ?? this.accentColor,
+      colorsFromCover: colorsFromCover ?? this.colorsFromCover,
+      readerScrollbar: readerScrollbar ?? this.readerScrollbar,
       downloadConcurrentChapters:
           downloadConcurrentChapters ?? this.downloadConcurrentChapters,
       downloadNotifications:

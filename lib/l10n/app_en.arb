@@ -1095,5 +1095,10 @@
   },
   "profileSignOutAnyway": "Sign out anyway",
   "networkOffline": "No internet connection",
-  "networkBack": "Back online"
+  "networkBack": "Back online",
+  "settingsAccentColor": "Accent color",
+  "settingsAccentSystem": "System colors",
+  "settingsColorsFromCover": "Colors from cover",
+  "settingsColorsFromCoverDescription": "Use the cover color as accent on the details screen",
+  "readerScrollbar": "Scroll indicator"
 }

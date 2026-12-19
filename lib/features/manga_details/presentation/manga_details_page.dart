@@ -18,6 +18,9 @@ import '../../../core/utils/share_actions.dart';
 import '../../../core/widgets/app_skeleton.dart';
 import '../../../core/widgets/app_state_view.dart';
 import '../../../core/widgets/app_toast.dart';
+import '../../../core/storage/cover_color_cache.dart';
+import '../../../features/settings/application/settings_providers.dart';
+import '../../../core/storage/preferences_provider.dart';
 import '../../downloads/application/downloads_providers.dart';
 import '../../downloads/data/download_manager.dart';
 import '../../downloads/domain/download_models.dart';
@@ -74,6 +77,8 @@ class _MangaDetailsPageState extends ConsumerState<MangaDetailsPage> {
   late String _sourceId = widget.sourceId;
   bool _downloading = false;
   bool _permissionHintShown = false;
+  Color? _coverColor;
+  String? _coverColorUrl;
 
   bool get _selecting => _selected.isNotEmpty;
 
@@ -613,7 +618,34 @@ class _MangaDetailsPageState extends ConsumerState<MangaDetailsPage> {
     final bool allSelected = _selecting && _selected.length >= chapterCount;
     final bool allRead = _selecting && _selected.every(read.contains);
 
-    return Stack(
+    final bool useCoverColor = ref.watch(settingsProvider).colorsFromCover;
+    if (useCoverColor &&
+        details.coverUrl.isNotEmpty &&
+        _coverColorUrl != details.coverUrl) {
+      _coverColorUrl = details.coverUrl;
+      _coverColor = null;
+      unawaited(
+        CoverColorCache.instance(ref.read(sharedPreferencesProvider))
+            .extract(details.coverUrl)
+            .then((Color? c) {
+          if (mounted && c != null) setState(() => _coverColor = c);
+        }),
+      );
+    }
+    final ThemeData _baseTheme = Theme.of(context);
+    final ThemeData _detailsTheme =
+        (_coverColor != null && useCoverColor)
+            ? _baseTheme.copyWith(
+                colorScheme: ColorScheme.fromSeed(
+                  seedColor: _coverColor!,
+                  brightness: _baseTheme.brightness,
+                ),
+              )
+            : _baseTheme;
+    return AnimatedTheme(
+      data: _detailsTheme,
+      duration: const Duration(milliseconds: 320),
+      child: Stack(
       children: <Widget>[
         CustomScrollView(
           controller: _controller,
@@ -883,6 +915,7 @@ class _MangaDetailsPageState extends ConsumerState<MangaDetailsPage> {
           ),
         ),
       ],
+    );
     );
   }
 }

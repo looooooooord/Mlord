@@ -106,6 +106,32 @@ class SettingsPage extends ConsumerWidget {
                           onChanged: notifier.setAmoled,
                         ),
                         const FontSizeTile(),
+                        // Accent color picker.
+                        SettingsTile(
+                          icon: PhosphorIconsRegular.palette,
+                          title: l10n.settingsAccentColor,
+                          showChevron: false,
+                          footer: Wrap(
+                            spacing: AppSizes.sm,
+                            runSpacing: AppSizes.sm,
+                            children: <Widget>[
+                              for (final AccentChoice choice in AccentChoice.values)
+                                _AccentDot(
+                                  choice: choice,
+                                  selected: settings.accentColor == choice,
+                                  onTap: () => notifier.setAccentColor(choice),
+                                  systemLabel: l10n.settingsAccentSystem,
+                                ),
+                            ],
+                          ),
+                        ),
+                        SettingsSwitchTile(
+                          icon: PhosphorIconsRegular.image,
+                          title: l10n.settingsColorsFromCover,
+                          subtitle: l10n.settingsColorsFromCoverDescription,
+                          value: settings.colorsFromCover,
+                          onChanged: notifier.setColorsFromCover,
+                        ),
                       ],
                     ),
                     0,
@@ -191,6 +217,50 @@ class SettingsPage extends ConsumerWidget {
     if (info == null) return '';
     return '${info.version} (${info.buildNumber})';
   }
+
+class _AccentDot extends StatelessWidget {
+  const _AccentDot({
+    required this.choice,
+    required this.selected,
+    required this.onTap,
+    required this.systemLabel,
+  });
+
+  final AccentChoice choice;
+  final bool selected;
+  final VoidCallback onTap;
+  final String systemLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final bool isSystem = choice == AccentChoice.system;
+    final Color color = isSystem ? scheme.primary : choice.color;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: isSystem ? systemLabel : choice.name,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: color,
+            border: Border.all(
+              color: selected ? scheme.onSurface : Colors.transparent,
+              width: selected ? 2.5 : 0,
+            ),
+          ),
+          child: isSystem
+              ? Icon(Icons.auto_awesome, size: 16, color: scheme.onPrimary)
+              : null,
+        ),
+      ),
+    );
+  }
+}
 
   Widget _reveal(Widget child, int order) {
     return child

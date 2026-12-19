@@ -20,6 +20,9 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
   static const String _updatesKey = 'settings.notifyUpdates';
   static const String _wifiKey = 'settings.wifiOnlyImages';
   static const String _dataSaverKey = 'settings.dataSaver';
+  static const String _accentColorKey = 'settings.accentColor';
+  static const String _colorsFromCoverKey = 'settings.colorsFromCover';
+  static const String _readerScrollbarKey = 'settings.reader.scrollbar';
   static const String _readerModeKey = 'settings.reader.mode';
   static const String _readerDirectionKey = 'settings.reader.direction';
   static const String _readerFitKey = 'settings.reader.fit';
@@ -62,6 +65,15 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
       notifyUpdates: _prefs.getBool(_updatesKey) ?? defaults.notifyUpdates,
       wifiOnlyImages: _prefs.getBool(_wifiKey) ?? defaults.wifiOnlyImages,
       dataSaver: _prefs.getBool(_dataSaverKey) ?? defaults.dataSaver,
+      accentColor: _enumValue(
+        AccentChoice.values,
+        _prefs.getString(_accentColorKey),
+        defaults.accentColor,
+      ),
+      colorsFromCover:
+          _prefs.getBool(_colorsFromCoverKey) ?? defaults.colorsFromCover,
+      readerScrollbar:
+          _prefs.getBool(_readerScrollbarKey) ?? defaults.readerScrollbar,
       downloadConcurrentChapters:
           _prefs.getInt(_downloadParallelKey) ??
           defaults.downloadConcurrentChapters,
@@ -120,6 +132,9 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
       _prefs.setBool(_updatesKey, settings.notifyUpdates),
       _prefs.setBool(_wifiKey, settings.wifiOnlyImages),
       _prefs.setBool(_dataSaverKey, settings.dataSaver),
+      _prefs.setString(_accentColorKey, settings.accentColor.name),
+      _prefs.setBool(_colorsFromCoverKey, settings.colorsFromCover),
+      _prefs.setBool(_readerScrollbarKey, settings.readerScrollbar),
       _prefs.setString(_readerModeKey, settings.readerMode.name),
       _prefs.setString(_readerDirectionKey, settings.readerDirection.name),
       _prefs.setString(_readerFitKey, settings.readerFit.name),

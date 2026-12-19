@@ -8,7 +8,8 @@ import 'app_text_styles.dart';
 
 abstract final class AppTheme {
   /// Dark theme, or true-black AMOLED surfaces when [amoled] is set.
-  static ThemeData dark({bool amoled = false}) {
+  static ThemeData dark({bool amoled = false, Color? accent}) {
+    final Color primary = accent ?? AppColors.brand;
     final ColorScheme scheme = _scheme(
       brightness: Brightness.dark,
       background: amoled ? AppColors.amoledBackground : AppColors.darkBackground,
@@ -18,6 +19,7 @@ abstract final class AppTheme {
       outline: amoled ? AppColors.amoledOutline : AppColors.darkOutline,
       text: AppColors.darkText,
       muted: AppColors.darkTextMuted,
+      primary: primary,
     );
     return _base(
       scheme,
@@ -25,7 +27,8 @@ abstract final class AppTheme {
     );
   }
 
-  static ThemeData get light {
+  static ThemeData light({Color? accent}) {
+    final Color primary = accent ?? AppColors.brand;
     final ColorScheme scheme = _scheme(
       brightness: Brightness.light,
       background: AppColors.lightBackground,
@@ -34,6 +37,7 @@ abstract final class AppTheme {
       outline: AppColors.lightOutline,
       text: AppColors.lightText,
       muted: AppColors.lightTextMuted,
+      primary: primary,
     );
     return _base(scheme, AppSemanticColors.light);
   }
@@ -49,12 +53,14 @@ abstract final class AppTheme {
     required Color outline,
     required Color text,
     required Color muted,
+    Color? primary,
   }) {
+    final Color p = primary ?? AppColors.brand;
     return ColorScheme(
       brightness: brightness,
-      primary: AppColors.brand,
-      onPrimary: Colors.white,
-      primaryContainer: AppColors.brandDeep,
+      primary: p,
+      onPrimary: p.computeLuminance() > 0.5 ? Colors.black : Colors.white,
+      primaryContainer: Color.lerp(p, Colors.black, 0.25)!,
       onPrimaryContainer: Colors.white,
       secondary: AppColors.brandSoft,
       onSecondary: Colors.white,
@@ -95,6 +101,11 @@ abstract final class AppTheme {
     );
 
     return base.copyWith(
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
+        },
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,

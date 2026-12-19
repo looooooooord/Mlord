@@ -6,6 +6,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../../core/l10n/l10n.dart';
 
 import '../../../core/router/app_routes.dart';
+import '../../../core/responsive/breakpoints.dart';
 import '../../latest/application/latest_providers.dart';
 import 'widgets/floating_bottom_nav_bar.dart';
 
@@ -96,6 +97,36 @@ class _HomeShellState extends ConsumerState<HomeShell>
 
   @override
   Widget build(BuildContext context) {
+    final bool expanded = AppBreakpoints.isExpanded(context);
+    final List<NavDestinationData> destinations = _destinations(context);
+    if (expanded) {
+      return Scaffold(
+        body: Row(
+          children: <Widget>[
+            NavigationRail(
+              selectedIndex: widget.navigationShell.currentIndex,
+              onDestinationSelected: _onDestinationSelected,
+              labelType: NavigationRailLabelType.all,
+              destinations: <NavigationRailDestination>[
+                for (final NavDestinationData d in destinations)
+                  NavigationRailDestination(
+                    icon: Icon(d.icon),
+                    selectedIcon: Icon(d.selectedIcon),
+                    label: Text(d.label),
+                  ),
+              ],
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(
+              child: FadeTransition(
+                opacity: _fade,
+                child: widget.navigationShell,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       extendBody: true,
       body: FadeTransition(
@@ -109,7 +140,7 @@ class _HomeShellState extends ConsumerState<HomeShell>
         ),
       ),
       bottomNavigationBar: FloatingBottomNavBar(
-        destinations: _destinations(context),
+        destinations: destinations,
         selectedIndex: widget.navigationShell.currentIndex,
         onDestinationSelected: _onDestinationSelected,
         onDestinationLongPress: _onDestinationLongPress,
